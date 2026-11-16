@@ -1,0 +1,43 @@
+name: waqti
+description: "Waqti | وقتي - offline-first Pomodoro timer, tasks with calendar, and habit tracker."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.6.0
+
+# Other packages are added by scripts/setup.sh (flutter pub add) so that
+# pub resolves the latest compatible versions for your Flutter SDK.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.4
+  intl: any
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  generate: true # enables flutter gen-l10n (see l10n.yaml)
+
+  # Fonts are bundled (no runtime downloads -> keeps the app fully offline).
+  # Download Inter and Cairo (OFL license), put the .ttf files in assets/fonts/,
+  # then uncomment this block.
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #       - asset: assets/fonts/Inter-SemiBold.ttf
+  #         weight: 600
+  #   - family: Cairo
+  #     fonts:
+  #       - asset: assets/fonts/Cairo-Regular.ttf
+  #       - asset: assets/fonts/Cairo-SemiBold.ttf
+  #         weight: 600

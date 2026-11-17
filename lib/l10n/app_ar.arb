@@ -83,5 +83,14 @@
   "dueToday": "مستحقة اليوم",
   "notDueToday": "غير مجدولة اليوم",
   "calendar": "التقويم",
-  "completionRate": "إنجاز"
+  "completionRate": "إنجاز",
+  "languageHint": "اختر اللغة التي يستخدمها وقتي.",
+  "themeHint": "اختر المظهر المناسب لك.",
+  "privacyTitle": "وقتك ملكك",
+  "privacyHint": "تُحفظ المهام والعادات على هذا الجهاز.",
+  "every": "كل",
+  "days": "أيام",
+  "weeks": "أسابيع",
+  "months": "أشهر",
+  "recentSessions": "الجلسات الأخيرة"
 }

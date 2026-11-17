@@ -260,4 +260,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get completionRate => 'إنجاز';
+  @override
+  String get languageHint => 'اختر اللغة التي يستخدمها وقتي.';
+  @override
+  String get themeHint => 'اختر المظهر المناسب لك.';
+  @override
+  String get privacyTitle => 'وقتك ملكك';
+  @override
+  String get privacyHint => 'تُحفظ المهام والعادات على هذا الجهاز.';
+  @override
+  String get every => 'كل';
+  @override
+  String get days => 'أيام';
+  @override
+  String get weeks => 'أسابيع';
+  @override
+  String get months => 'أشهر';
+  @override
+  String get recentSessions => 'الجلسات الأخيرة';
 }

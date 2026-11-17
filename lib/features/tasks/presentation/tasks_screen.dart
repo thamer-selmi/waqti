@@ -66,11 +66,6 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                   : Icons.calendar_month_rounded,
             ),
           ),
-          IconButton.filledTonal(
-            tooltip: l10n.add,
-            onPressed: () => _openEditor(context),
-            icon: const Icon(Icons.add_rounded),
-          ),
           const SizedBox(width: 8),
         ],
       ),
@@ -113,71 +108,71 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                     onEditTask: (task) => _openEditor(context, task: task),
                   )
                 : filtered.isEmpty
-                ? const _TaskEmptyState()
-                : ListView.separated(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      16,
-                      4,
-                      16,
-                      24,
-                    ),
-                    itemCount: filtered.length,
-                    separatorBuilder: (context, index) =>
-                        const SizedBox(height: 8),
-                    itemBuilder: (context, index) {
-                      final task = filtered[index];
-                      return Dismissible(
-                        key: ValueKey(task.id),
-                        direction: DismissDirection.horizontal,
-                        background: _SwipeBackground(
-                          color: context.sectionColors.habits,
-                          icon: Icons.check_rounded,
-                          alignment: AlignmentDirectional.centerStart,
+                    ? const _TaskEmptyState()
+                    : ListView.separated(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          16,
+                          4,
+                          16,
+                          24,
                         ),
-                        secondaryBackground: _SwipeBackground(
-                          color: Theme.of(context).colorScheme.error,
-                          icon: Icons.delete_outline_rounded,
-                          alignment: AlignmentDirectional.centerEnd,
-                        ),
-                        confirmDismiss: (direction) async {
-                          if (direction == DismissDirection.startToEnd) {
-                            await ref
-                                .read(productivityProvider.notifier)
-                                .toggleTask(task);
-                            return false;
-                          }
-                          return true;
+                        itemCount: filtered.length,
+                        separatorBuilder: (context, index) =>
+                            const SizedBox(height: 8),
+                        itemBuilder: (context, index) {
+                          final task = filtered[index];
+                          return Dismissible(
+                            key: ValueKey(task.id),
+                            direction: DismissDirection.horizontal,
+                            background: _SwipeBackground(
+                              color: context.sectionColors.habits,
+                              icon: Icons.check_rounded,
+                              alignment: AlignmentDirectional.centerStart,
+                            ),
+                            secondaryBackground: _SwipeBackground(
+                              color: Theme.of(context).colorScheme.error,
+                              icon: Icons.delete_outline_rounded,
+                              alignment: AlignmentDirectional.centerEnd,
+                            ),
+                            confirmDismiss: (direction) async {
+                              if (direction == DismissDirection.startToEnd) {
+                                await ref
+                                    .read(productivityProvider.notifier)
+                                    .toggleTask(task);
+                                return false;
+                              }
+                              return true;
+                            },
+                            onDismissed: (_) async {
+                              await ref
+                                  .read(productivityProvider.notifier)
+                                  .deleteTask(task.id);
+                              if (!context.mounted) return;
+                              ScaffoldMessenger.of(context)
+                                ..hideCurrentSnackBar()
+                                ..showSnackBar(
+                                  SnackBar(
+                                    content: Text(l10n.taskDeleted),
+                                    action: SnackBarAction(
+                                      label: l10n.undo,
+                                      onPressed: () => ref
+                                          .read(productivityProvider.notifier)
+                                          .restoreTask(task),
+                                    ),
+                                  ),
+                                );
+                            },
+                            child: _TaskCard(
+                              task: task,
+                              color: color,
+                              onToggle: () => ref
+                                  .read(productivityProvider.notifier)
+                                  .toggleTask(task),
+                              onEdit: () => _openEditor(context, task: task),
+                            ),
+                          );
                         },
-                        onDismissed: (_) async {
-                          await ref
-                              .read(productivityProvider.notifier)
-                              .deleteTask(task.id);
-                          if (!context.mounted) return;
-                          ScaffoldMessenger.of(context)
-                            ..hideCurrentSnackBar()
-                            ..showSnackBar(
-                              SnackBar(
-                                content: Text(l10n.taskDeleted),
-                                action: SnackBarAction(
-                                  label: l10n.undo,
-                                  onPressed: () => ref
-                                      .read(productivityProvider.notifier)
-                                      .restoreTask(task),
-                                ),
-                              ),
-                            );
-                        },
-                        child: _TaskCard(
-                          task: task,
-                          color: color,
-                          onToggle: () => ref
-                              .read(productivityProvider.notifier)
-                              .toggleTask(task),
-                          onEdit: () => _openEditor(context, task: task),
-                        ),
-                      );
-                    },
-                  ),
+                      ),
           ),
         ],
       ),
@@ -192,13 +187,13 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
   }
 
   Widget _filterChip(_TaskFilter filter, String label) => Padding(
-    padding: const EdgeInsetsDirectional.only(end: 8),
-    child: ChoiceChip(
-      label: Text(label),
-      selected: _filter == filter,
-      onSelected: (_) => setState(() => _filter = filter),
-    ),
-  );
+        padding: const EdgeInsetsDirectional.only(end: 8),
+        child: ChoiceChip(
+          label: Text(label),
+          selected: _filter == filter,
+          onSelected: (_) => setState(() => _filter = filter),
+        ),
+      );
 
   Future<void> _openEditor(BuildContext context, {TaskItem? task}) async {
     await showModalBottomSheet<void>(
@@ -216,7 +211,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     if (first.dueAt != null && second.dueAt == null) return -1;
     final byDate = first.dueAt?.compareTo(second.dueAt ?? first.dueAt!) ?? 0;
     if (byDate != 0) return byDate;
-    return first.priority.index.compareTo(second.priority.index);
+    return second.priority.index.compareTo(first.priority.index);
   }
 }
 
@@ -252,17 +247,15 @@ class _CalendarAgenda extends StatelessWidget {
       visibleMonth.month + 1,
       0,
     ).day;
-    final selectedTasks =
-        tasks
-            .where(
-              (task) =>
-                  task.dueAt != null && _sameDay(task.dueAt!, selectedDate),
-            )
-            .toList()
-          ..sort(
-            (first, second) =>
-                first.priority.index.compareTo(second.priority.index),
-          );
+    final selectedTasks = tasks
+        .where(
+          (task) => task.dueAt != null && _sameDay(task.dueAt!, selectedDate),
+        )
+        .toList()
+      ..sort(
+        (first, second) =>
+            second.priority.index.compareTo(first.priority.index),
+      );
     final accent = context.sectionColors.tasks;
 
     return ListView(
@@ -276,7 +269,9 @@ class _CalendarAgenda extends StatelessWidget {
                 Row(
                   children: [
                     IconButton(
-                      tooltip: l10n.calendar,
+                      tooltip: DateFormat.yMMMM(locale).format(
+                        DateTime(visibleMonth.year, visibleMonth.month - 1),
+                      ),
                       onPressed: () => onSelectMonth(
                         DateTime(visibleMonth.year, visibleMonth.month - 1),
                       ),
@@ -295,7 +290,9 @@ class _CalendarAgenda extends StatelessWidget {
                       icon: const Icon(Icons.today_outlined),
                     ),
                     IconButton(
-                      tooltip: l10n.calendar,
+                      tooltip: DateFormat.yMMMM(locale).format(
+                        DateTime(visibleMonth.year, visibleMonth.month + 1),
+                      ),
                       onPressed: () => onSelectMonth(
                         DateTime(visibleMonth.year, visibleMonth.month + 1),
                       ),
@@ -364,11 +361,12 @@ class _CalendarAgenda extends StatelessWidget {
                           children: [
                             Text(
                               '$dayNumber',
-                              style: Theme.of(context).textTheme.bodySmall
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
                                   ?.copyWith(
-                                    fontWeight: isSelected
-                                        ? FontWeight.bold
-                                        : null,
+                                    fontWeight:
+                                        isSelected ? FontWeight.bold : null,
                                   ),
                             ),
                             const SizedBox(height: 2),
@@ -433,11 +431,11 @@ class _InlineCalendarEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsetsDirectional.all(16),
-      child: Text(text),
-    ),
-  );
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(16),
+          child: Text(text),
+        ),
+      );
 }
 
 bool _sameDay(DateTime first, DateTime second) =>
@@ -469,8 +467,7 @@ class _TaskCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final now = DateTime.now();
-    final isOverdue =
-        !task.isDone &&
+    final isOverdue = !task.isDone &&
         task.dueAt != null &&
         _dateOnly(task.dueAt!).isBefore(_dateOnly(now));
     final priorityColor = switch (task.priority) {
@@ -502,17 +499,17 @@ class _TaskCard extends StatelessWidget {
                     children: [
                       Text(
                         task.title,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              decoration: task.isDone
-                                  ? TextDecoration.lineThrough
-                                  : null,
-                              color: task.isDone
-                                  ? Theme.of(context)
-                                        .colorScheme
-                                        .onSurfaceVariant
-                                  : null,
-                            ),
+                        style:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  decoration: task.isDone
+                                      ? TextDecoration.lineThrough
+                                      : null,
+                                  color: task.isDone
+                                      ? Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant
+                                      : null,
+                                ),
                       ),
                       if (task.notes.isNotEmpty) ...[
                         const SizedBox(height: 4),
@@ -558,7 +555,7 @@ class _TaskCard extends StatelessWidget {
             IconButton(
               tooltip: l10n.edit,
               onPressed: onEdit,
-              icon: const Icon(Icons.more_horiz_rounded),
+              icon: const Icon(Icons.edit_outlined),
             ),
           ],
         ),
@@ -579,26 +576,28 @@ class _TaskBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: color.withValues(alpha: 0.1),
-      borderRadius: BorderRadius.circular(24),
-    ),
-    child: Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 8, 4),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: color),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelSmall
-                ?.copyWith(color: color),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 8, 4),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 14, color: color),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelSmall
+                    ?.copyWith(color: color),
+              ),
+            ],
           ),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
 }
 
 class _SwipeBackground extends StatelessWidget {
@@ -613,41 +612,41 @@ class _SwipeBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(
-      color: color,
-      borderRadius: BorderRadius.circular(16),
-    ),
-    alignment: alignment,
-    padding: const EdgeInsetsDirectional.symmetric(horizontal: 24),
-    child: Icon(icon, color: Theme.of(context).colorScheme.onPrimary),
-  );
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        alignment: alignment,
+        padding: const EdgeInsetsDirectional.symmetric(horizontal: 24),
+        child: Icon(icon, color: Theme.of(context).colorScheme.onPrimary),
+      );
 }
 
 class _TaskEmptyState extends StatelessWidget {
   const _TaskEmptyState();
   @override
   Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.inbox_outlined,
-            size: 56,
-            color: context.sectionColors.tasks,
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.inbox_outlined,
+                size: 56,
+                color: context.sectionColors.tasks,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                context.l10n.taskEmptyTitle,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              Text(context.l10n.taskEmptyBody, textAlign: TextAlign.center),
+            ],
           ),
-          const SizedBox(height: 16),
-          Text(
-            context.l10n.taskEmptyTitle,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 8),
-          Text(context.l10n.taskEmptyBody, textAlign: TextAlign.center),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
 }
 
 class TaskEditorSheet extends ConsumerStatefulWidget {

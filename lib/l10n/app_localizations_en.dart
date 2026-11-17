@@ -260,4 +260,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get completionRate => 'completion';
+  @override
+  String get languageHint => 'Choose how Waqti speaks to you.';
+  @override
+  String get themeHint => 'Match your preferred viewing conditions.';
+  @override
+  String get privacyTitle => 'Your time stays yours';
+  @override
+  String get privacyHint => 'Tasks and habits are saved on this device.';
+  @override
+  String get every => 'Every';
+  @override
+  String get days => 'days';
+  @override
+  String get weeks => 'weeks';
+  @override
+  String get months => 'months';
+  @override
+  String get recentSessions => 'Recent sessions';
 }

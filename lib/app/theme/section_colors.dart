@@ -60,3 +60,14 @@ class SectionColors extends ThemeExtension<SectionColors> {
 extension SectionColorsContext on BuildContext {
   SectionColors get sectionColors => Theme.of(this).extension<SectionColors>()!;
 }
+
+ThemeData sectionTheme(BuildContext context, Color accent) {
+  final theme = Theme.of(context);
+  final onAccent = theme.brightness == Brightness.dark
+      ? const Color(0xFF0B1120)
+      : Colors.white;
+  return theme.copyWith(
+    colorScheme:
+        theme.colorScheme.copyWith(primary: accent, onPrimary: onAccent),
+  );
+}

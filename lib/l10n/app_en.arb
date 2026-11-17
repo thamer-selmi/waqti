@@ -83,5 +83,14 @@
   "dueToday": "Due today",
   "notDueToday": "Not scheduled today",
   "calendar": "Calendar",
-  "completionRate": "completion"
+  "completionRate": "completion",
+  "languageHint": "Choose how Waqti speaks to you.",
+  "themeHint": "Match your preferred viewing conditions.",
+  "privacyTitle": "Your time stays yours",
+  "privacyHint": "Tasks and habits are saved on this device.",
+  "every": "Every",
+  "days": "days",
+  "weeks": "weeks",
+  "months": "months",
+  "recentSessions": "Recent sessions"
 }

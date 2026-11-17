@@ -40,157 +40,169 @@ class FocusScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabFocus)),
-      body: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 28),
-        children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsetsDirectional.all(24),
-              child: Column(
-                children: [
-                  Text(
-                    phaseName,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 24),
-                  FocusTimerDial(
-                    timer: timer,
-                    color: color,
-                    cycleLabel: '${timer.cycle + 1} / 4',
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    l10n.preset,
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                  const SizedBox(height: 10),
-                  SegmentedButton<int>(
-                    showSelectedIcon: false,
-                    segments: [
-                      for (var index = 0; index < presetLabels.length; index++)
-                        ButtonSegment(
-                          value: index,
-                          label: Text(
-                            '${presetLabels[index]} ${l10n.minutesShort}',
-                          ),
-                        ),
-                    ],
-                    selected: {timer.presetIndex},
-                    onSelectionChanged: timer.isRunning
-                        ? null
-                        : (value) => ref
-                            .read(productivityProvider.notifier)
-                            .setPreset(value.first),
-                  ),
-                  const SizedBox(height: 20),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 12,
-                    runSpacing: 8,
-                    children: [
-                      FilledButton.icon(
-                        onPressed: () => timer.isRunning
-                            ? ref
-                                .read(productivityProvider.notifier)
-                                .pauseTimer()
-                            : ref
-                                .read(productivityProvider.notifier)
-                                .startTimer(),
-                        icon: Icon(
-                          timer.isRunning
-                              ? Icons.pause_rounded
-                              : Icons.play_arrow_rounded,
-                        ),
-                        label: Text(
-                          timer.isRunning
-                              ? l10n.pause
-                              : timer.pausedSeconds < planned
-                                  ? l10n.resume
-                                  : l10n.start,
-                        ),
-                        style: FilledButton.styleFrom(backgroundColor: color),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: () => ref
-                            .read(productivityProvider.notifier)
-                            .resetTimer(),
-                        icon: const Icon(Icons.restart_alt_rounded),
-                        label: Text(l10n.reset),
-                      ),
-                      IconButton.filledTonal(
-                        tooltip: l10n.skip,
-                        onPressed: () =>
-                            ref.read(productivityProvider.notifier).skipTimer(),
-                        icon: const Icon(Icons.skip_next_rounded),
-                      ),
-                    ],
-                  ),
-                  SwitchListTile.adaptive(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l10n.autoStart),
-                    value: state.autoStartNext,
-                    onChanged: (value) => ref
-                        .read(productivityProvider.notifier)
-                        .setAutoStartNext(value),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: _StatCard(
-                  icon: Icons.hourglass_bottom_rounded,
-                  label: l10n.focusMinutes,
-                  value: '$focusMinutes ${l10n.minutesShort}',
-                  color: color,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _StatCard(
-                  icon: Icons.check_circle_outline_rounded,
-                  label: l10n.sessionsToday,
-                  value: '${todaySessions.length}',
-                  color: color,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 22),
-          Text(
-            l10n.sessionsToday,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 8),
-          if (todaySessions.isEmpty)
+      body: Theme(
+        data: sectionTheme(context, color),
+        child: ListView(
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 28),
+          children: [
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Text(l10n.noSessionsYet),
+                padding: const EdgeInsetsDirectional.all(24),
+                child: Column(
+                  children: [
+                    Text(
+                      phaseName,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 24),
+                    FocusTimerDial(
+                      timer: timer,
+                      color: color,
+                      cycleLabel: '${timer.cycle + 1} / 4',
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
+                      l10n.preset,
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: 10),
+                    SegmentedButton<int>(
+                      showSelectedIcon: false,
+                      segments: [
+                        for (var index = 0;
+                            index < presetLabels.length;
+                            index++)
+                          ButtonSegment(
+                            value: index,
+                            label: Text(
+                              '${presetLabels[index]} ${l10n.minutesShort}',
+                            ),
+                          ),
+                      ],
+                      selected: {timer.presetIndex},
+                      onSelectionChanged: timer.isRunning
+                          ? null
+                          : (value) => ref
+                              .read(productivityProvider.notifier)
+                              .setPreset(value.first),
+                    ),
+                    const SizedBox(height: 20),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 12,
+                      runSpacing: 8,
+                      children: [
+                        FilledButton.icon(
+                          onPressed: () => timer.isRunning
+                              ? ref
+                                  .read(productivityProvider.notifier)
+                                  .pauseTimer()
+                              : ref
+                                  .read(productivityProvider.notifier)
+                                  .startTimer(),
+                          icon: Icon(
+                            timer.isRunning
+                                ? Icons.pause_rounded
+                                : Icons.play_arrow_rounded,
+                          ),
+                          label: Text(
+                            timer.isRunning
+                                ? l10n.pause
+                                : timer.pausedSeconds < planned
+                                    ? l10n.resume
+                                    : l10n.start,
+                          ),
+                          style: FilledButton.styleFrom(backgroundColor: color),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () => ref
+                              .read(productivityProvider.notifier)
+                              .resetTimer(),
+                          icon: const Icon(Icons.restart_alt_rounded),
+                          label: Text(l10n.reset),
+                        ),
+                        IconButton.filledTonal(
+                          tooltip: l10n.skip,
+                          onPressed: () => ref
+                              .read(productivityProvider.notifier)
+                              .skipTimer(),
+                          icon: const Icon(Icons.skip_next_rounded),
+                        ),
+                      ],
+                    ),
+                    SwitchListTile.adaptive(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l10n.autoStart),
+                      value: state.autoStartNext,
+                      onChanged: (value) => ref
+                          .read(productivityProvider.notifier)
+                          .setAutoStartNext(value),
+                    ),
+                  ],
+                ),
               ),
-            )
-          else
-            ...todaySessions.take(8).map(
-                  (session) => ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: CircleAvatar(
-                      backgroundColor: color.withValues(alpha: 0.12),
-                      foregroundColor: color,
-                      child: const Icon(Icons.check_rounded),
-                    ),
-                    title: Text(
-                      '${session.durationSeconds ~/ 60} ${l10n.minutesShort}',
-                    ),
-                    subtitle: Text(
-                      DateFormat.Hm(Localizations.localeOf(context).toString())
-                          .format(session.endedAt),
-                    ),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: _StatCard(
+                    icon: Icons.hourglass_bottom_rounded,
+                    label: l10n.focusMinutes,
+                    value: '$focusMinutes ${l10n.minutesShort}',
+                    color: color,
                   ),
                 ),
-        ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _StatCard(
+                    icon: Icons.check_circle_outline_rounded,
+                    label: l10n.sessionsToday,
+                    value: '${todaySessions.length}',
+                    color: color,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 22),
+            Text(
+              l10n.recentSessions,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            if (todaySessions.isEmpty)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(l10n.noSessionsYet),
+                ),
+              )
+            else
+              ...todaySessions.take(8).map(
+                    (session) => Card(
+                      child: ListTile(
+                        contentPadding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: 14,
+                          vertical: 4,
+                        ),
+                        leading: CircleAvatar(
+                          backgroundColor: color.withValues(alpha: 0.12),
+                          foregroundColor: color,
+                          child: const Icon(Icons.check_rounded),
+                        ),
+                        title: Text(
+                          '${session.durationSeconds ~/ 60} ${l10n.minutesShort}',
+                        ),
+                        subtitle: Text(
+                          DateFormat.Hm(
+                            Localizations.localeOf(context).toString(),
+                          ).format(session.endedAt),
+                        ),
+                      ),
+                    ),
+                  ),
+          ],
+        ),
       ),
     );
   }

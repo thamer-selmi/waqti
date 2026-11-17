@@ -36,14 +36,6 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.tabHabits),
-        actions: [
-          IconButton.filledTonal(
-            tooltip: l10n.add,
-            onPressed: () => _openEditor(context),
-            icon: const Icon(Icons.add_rounded),
-          ),
-          const SizedBox(width: 8),
-        ],
       ),
       body: Column(
         children: [
@@ -52,15 +44,18 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
             child: Row(
               children: [
                 Expanded(
-                  child: SegmentedButton<bool>(
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(value: false, label: Text(l10n.active)),
-                      ButtonSegment(value: true, label: Text(l10n.archived)),
-                    ],
-                    selected: {_showArchived},
-                    onSelectionChanged: (selection) =>
-                        setState(() => _showArchived = selection.first),
+                  child: Theme(
+                    data: sectionTheme(context, color),
+                    child: SegmentedButton<bool>(
+                      showSelectedIcon: false,
+                      segments: [
+                        ButtonSegment(value: false, label: Text(l10n.active)),
+                        ButtonSegment(value: true, label: Text(l10n.archived)),
+                      ],
+                      selected: {_showArchived},
+                      onSelectionChanged: (selection) =>
+                          setState(() => _showArchived = selection.first),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -112,7 +107,10 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (context) => HabitEditorSheet(habit: habit),
+      builder: (context) => Theme(
+        data: sectionTheme(context, context.sectionColors.habits),
+        child: HabitEditorSheet(habit: habit),
+      ),
     );
   }
 
@@ -187,10 +185,28 @@ class _HabitCard extends StatelessWidget {
     final rate = NumberFormat.percentPattern(
       Localizations.localeOf(context).toString(),
     ).format(completionRate(habit, from, today));
+    final locale = Localizations.localeOf(context).toString();
+    final weekdays = habit.weekdays.toList()..sort();
+    final monthSchedule = habit.interval == 1
+        ? l10n.monthly
+        : '${l10n.every} ${habit.interval} ${l10n.months}';
     final frequency = switch (habit.frequency) {
-      HabitFrequency.daily => l10n.daily,
-      HabitFrequency.weekly => l10n.weekly,
-      HabitFrequency.monthly => l10n.monthly,
+      HabitFrequency.daily => habit.interval == 1
+          ? l10n.daily
+          : '${l10n.every} ${habit.interval} ${l10n.days}',
+      HabitFrequency.weekly => [
+          habit.interval == 1
+              ? l10n.weekly
+              : '${l10n.every} ${habit.interval} ${l10n.weeks}',
+          weekdays
+              .map(
+                (weekday) =>
+                    DateFormat.E(locale).format(DateTime(2024, 1, weekday)),
+              )
+              .join(', '),
+        ].where((value) => value.isNotEmpty).join(' · '),
+      HabitFrequency.monthly =>
+        '$monthSchedule · ${l10n.monthDay}: ${habit.monthDay}',
     };
 
     return Card(

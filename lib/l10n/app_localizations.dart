@@ -601,6 +601,15 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'completion'**
   String get completionRate;
+  String get languageHint;
+  String get themeHint;
+  String get privacyTitle;
+  String get privacyHint;
+  String get every;
+  String get days;
+  String get weeks;
+  String get months;
+  String get recentSessions;
 }
 
 class _AppLocalizationsDelegate

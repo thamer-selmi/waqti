@@ -23,10 +23,10 @@ class HomeScreen extends ConsumerWidget {
       if (task.isDone || task.dueAt == null) return false;
       final due = task.dueAt!;
       return !DateTime(due.year, due.month, due.day).isAfter(dayStart);
-    }).toList()..sort((first, second) => first.dueAt!.compareTo(second.dueAt!));
-    final dueHabits = data.habits
-        .where((habit) => habit.occursOn(today))
-        .toList();
+    }).toList()
+      ..sort((first, second) => first.dueAt!.compareTo(second.dueAt!));
+    final dueHabits =
+        data.habits.where((habit) => habit.occursOn(today)).toList();
     final focusMinutes = data.sessions
         .where((session) => _sameDay(session.endedAt, today))
         .fold<int>(
@@ -60,42 +60,48 @@ class HomeScreen extends ConsumerWidget {
           Text(
             date,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
           ),
           const SizedBox(height: 4),
           Text(l10n.tagline, style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: _DashboardMetric(
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const gap = 10.0;
+              final columns = constraints.maxWidth >= 560 ? 3 : 2;
+              final width =
+                  (constraints.maxWidth - gap * (columns - 1)) / columns;
+              final metrics = <Widget>[
+                _DashboardMetric(
                   icon: Icons.timer_outlined,
                   color: context.sectionColors.focus,
                   value: '$focusMinutes',
                   label: l10n.focusMinutes,
                   suffix: l10n.minutesShort,
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _DashboardMetric(
+                _DashboardMetric(
                   icon: Icons.checklist_rounded,
                   color: color,
                   value: '${dueTasks.length}',
                   label: l10n.tasksDue,
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _DashboardMetric(
+                _DashboardMetric(
                   icon: Icons.spa_outlined,
                   color: context.sectionColors.habits,
                   value: '${dueHabits.length}',
                   label: l10n.habitsDue,
                 ),
-              ),
-            ],
+              ];
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final metric in metrics)
+                    SizedBox(width: width, child: metric),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 18),
           _StartFocusCard(onTap: () => context.go(AppRoutes.focus)),
@@ -109,9 +115,7 @@ class HomeScreen extends ConsumerWidget {
           if (dueTasks.isEmpty)
             _InlineEmpty(text: l10n.noTasksToday)
           else
-            ...dueTasks
-                .take(3)
-                .map(
+            ...dueTasks.take(3).map(
                   (task) => _HomeTaskRow(
                     task: task,
                     onToggle: () => ref
@@ -129,9 +133,7 @@ class HomeScreen extends ConsumerWidget {
           if (dueHabits.isEmpty)
             _InlineEmpty(text: l10n.noHabitsToday)
           else
-            ...dueHabits
-                .take(5)
-                .map(
+            ...dueHabits.take(5).map(
                   (habit) => _HomeHabitRow(
                     habit: habit,
                     onToggle: () => ref
@@ -151,7 +153,9 @@ class HomeScreen extends ConsumerWidget {
                 title: Text(l10n.currentStreak),
                 trailing: Text(
                   '$bestHabitStreak ${l10n.daysShort}',
-                  style: Theme.of(context).textTheme.titleMedium
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
                       ?.copyWith(color: context.sectionColors.habits),
                 ),
               ),
@@ -180,29 +184,29 @@ class _DashboardMetric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsetsDirectional.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, color: color, size: 20),
-          const SizedBox(height: 8),
-          Text(
-            suffix == null ? value : '$value $suffix',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.titleMedium,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, color: color, size: 20),
+              const SizedBox(height: 8),
+              Text(
+                suffix == null ? value : '$value $suffix',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+            ],
           ),
-          Text(
-            label,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.labelSmall,
-          ),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
 }
 
 class _StartFocusCard extends StatelessWidget {
@@ -215,12 +219,30 @@ class _StartFocusCard extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       color: color,
+      elevation: 1,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: InkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 14, 16),
           child: Row(
             children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onPrimary
+                      .withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(
+                  Icons.timer_rounded,
+                  color: Theme.of(context).colorScheme.onPrimary,
+                ),
+              ),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -228,23 +250,36 @@ class _StartFocusCard extends StatelessWidget {
                     Text(
                       context.l10n.startFocus,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onPrimary,
-                      ),
+                            color: Theme.of(context).colorScheme.onPrimary,
+                          ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       context.l10n.phaseFocus,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onPrimary
-                            .withValues(alpha: 0.82),
-                      ),
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onPrimary
+                                .withValues(alpha: 0.82),
+                          ),
                     ),
                   ],
                 ),
               ),
-              Icon(
-                Icons.arrow_forward_rounded,
-                color: Theme.of(context).colorScheme.onPrimary,
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onPrimary
+                      .withValues(alpha: 0.14),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.arrow_forward_rounded,
+                  color: Theme.of(context).colorScheme.onPrimary,
+                ),
               ),
             ],
           ),
@@ -266,13 +301,13 @@ class _SectionHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: Text(title, style: Theme.of(context).textTheme.titleMedium),
-      ),
-      TextButton(onPressed: onAction, child: Text(actionLabel)),
-    ],
-  );
+        children: [
+          Expanded(
+            child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+          ),
+          TextButton(onPressed: onAction, child: Text(actionLabel)),
+        ],
+      );
 }
 
 class _InlineEmpty extends StatelessWidget {
@@ -281,17 +316,17 @@ class _InlineEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsetsDirectional.all(16),
-      child: Row(
-        children: [
-          const Icon(Icons.check_circle_outline_rounded),
-          const SizedBox(width: 12),
-          Expanded(child: Text(text)),
-        ],
-      ),
-    ),
-  );
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(16),
+          child: Row(
+            children: [
+              const Icon(Icons.check_circle_outline_rounded),
+              const SizedBox(width: 12),
+              Expanded(child: Text(text)),
+            ],
+          ),
+        ),
+      );
 }
 
 class _HomeTaskRow extends StatelessWidget {
@@ -301,19 +336,19 @@ class _HomeTaskRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-    child: CheckboxListTile(
-      value: task.isDone,
-      onChanged: (_) => onToggle(),
-      controlAffinity: ListTileControlAffinity.leading,
-      title: Text(task.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-      subtitle: task.dueAt == null
-          ? null
-          : Text(
-              DateFormat.Hm(Localizations.localeOf(context).toString())
-                  .format(task.dueAt!),
-            ),
-    ),
-  );
+        child: CheckboxListTile(
+          value: task.isDone,
+          onChanged: (_) => onToggle(),
+          controlAffinity: ListTileControlAffinity.leading,
+          title: Text(task.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+          subtitle: task.dueAt == null
+              ? null
+              : Text(
+                  DateFormat.Hm(Localizations.localeOf(context).toString())
+                      .format(task.dueAt!),
+                ),
+        ),
+      );
 }
 
 class _HomeHabitRow extends StatelessWidget {

@@ -218,11 +218,389 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get done;
 
-  /// No description provided for @comingSoon.
+  /// No description provided for @today.
   ///
   /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get comingSoon;
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @focusMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus minutes'**
+  String get focusMinutes;
+
+  /// No description provided for @tasksDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks due'**
+  String get tasksDue;
+
+  /// No description provided for @habitsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits due'**
+  String get habitsDue;
+
+  /// No description provided for @currentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get currentStreak;
+
+  /// No description provided for @startFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focusing'**
+  String get startFocus;
+
+  /// No description provided for @noTasksToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on your list today'**
+  String get noTasksToday;
+
+  /// No description provided for @noHabitsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits due today'**
+  String get noHabitsToday;
+
+  /// No description provided for @noSessionsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your completed focus sessions will appear here.'**
+  String get noSessionsYet;
+
+  /// No description provided for @phaseFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus session'**
+  String get phaseFocus;
+
+  /// No description provided for @phaseShortBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Short break'**
+  String get phaseShortBreak;
+
+  /// No description provided for @phaseLongBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get phaseLongBreak;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resume;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @autoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-start next phase'**
+  String get autoStart;
+
+  /// No description provided for @preset.
+  ///
+  /// In en, this message translates to:
+  /// **'Session length'**
+  String get preset;
+
+  /// No description provided for @taskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs doing?'**
+  String get taskTitle;
+
+  /// No description provided for @taskNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get taskNotes;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get dueDate;
+
+  /// No description provided for @dueDateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get dueDateNone;
+
+  /// No description provided for @priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get priority;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// No description provided for @priorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get priorityMedium;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// No description provided for @filterToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get filterToday;
+
+  /// No description provided for @filterUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get filterUpcoming;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get filterCompleted;
+
+  /// No description provided for @overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get overdue;
+
+  /// No description provided for @taskEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little more breathing room'**
+  String get taskEmptyTitle;
+
+  /// No description provided for @taskEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task and make today feel manageable.'**
+  String get taskEmptyBody;
+
+  /// No description provided for @validationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name.'**
+  String get validationRequired;
+
+  /// No description provided for @chooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get chooseDate;
+
+  /// No description provided for @clearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get clearDate;
+
+  /// No description provided for @taskSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Task saved'**
+  String get taskSaved;
+
+  /// No description provided for @taskDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Task deleted'**
+  String get taskDeleted;
+
+  /// No description provided for @taskCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Task completed'**
+  String get taskCompleted;
+
+  /// No description provided for @taskReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Task reopened'**
+  String get taskReopened;
+
+  /// No description provided for @habitName.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit name'**
+  String get habitName;
+
+  /// No description provided for @frequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get frequency;
+
+  /// No description provided for @daily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get daily;
+
+  /// No description provided for @weekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get weekly;
+
+  /// No description provided for @monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthly;
+
+  /// No description provided for @interval.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every'**
+  String get interval;
+
+  /// No description provided for @targetPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Times per day'**
+  String get targetPerDay;
+
+  /// No description provided for @monthDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of month'**
+  String get monthDay;
+
+  /// No description provided for @habitEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a small routine'**
+  String get habitEmptyTitle;
+
+  /// No description provided for @habitEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a habit and Waqti will bring it back when it is due.'**
+  String get habitEmptyBody;
+
+  /// No description provided for @habitCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress saved'**
+  String get habitCompleted;
+
+  /// No description provided for @habitArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit archived'**
+  String get habitArchived;
+
+  /// No description provided for @habitSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit added'**
+  String get habitSaved;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minutesShort;
+
+  /// No description provided for @daysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'d'**
+  String get daysShort;
+
+  /// No description provided for @bestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Best streak'**
+  String get bestStreak;
+
+  /// No description provided for @sessionsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions today'**
+  String get sessionsToday;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @archived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get archived;
+
+  /// No description provided for @dueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get dueToday;
+
+  /// No description provided for @notDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scheduled today'**
+  String get notDueToday;
+
+  /// No description provided for @calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendar;
+
+  /// No description provided for @completionRate.
+  ///
+  /// In en, this message translates to:
+  /// **'completion'**
+  String get completionRate;
 }
 
 class _AppLocalizationsDelegate

@@ -33,6 +33,13 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Signing material and local environment values
+key.properties
+*.jks
+*.keystore
+.env
+build/symbols/
+
 # Symbolication related
 app.*.symbols
 

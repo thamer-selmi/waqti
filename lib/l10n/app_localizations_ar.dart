@@ -69,5 +69,195 @@ class AppLocalizationsAr extends AppLocalizations {
   String get done => 'تم';
 
   @override
-  String get comingSoon => 'قريبًا';
+  String get today => 'اليوم';
+
+  @override
+  String get focusMinutes => 'دقائق التركيز';
+
+  @override
+  String get tasksDue => 'المهام المستحقة';
+
+  @override
+  String get habitsDue => 'العادات المستحقة';
+
+  @override
+  String get currentStreak => 'السلسلة الحالية';
+
+  @override
+  String get startFocus => 'ابدأ التركيز';
+
+  @override
+  String get noTasksToday => 'لا توجد مهام لليوم';
+
+  @override
+  String get noHabitsToday => 'لا توجد عادات مستحقة اليوم';
+
+  @override
+  String get noSessionsYet => 'ستظهر جلسات التركيز المكتملة هنا.';
+
+  @override
+  String get phaseFocus => 'جلسة تركيز';
+
+  @override
+  String get phaseShortBreak => 'استراحة قصيرة';
+
+  @override
+  String get phaseLongBreak => 'استراحة طويلة';
+
+  @override
+  String get start => 'ابدأ';
+
+  @override
+  String get pause => 'إيقاف مؤقت';
+
+  @override
+  String get resume => 'استئناف';
+
+  @override
+  String get reset => 'إعادة ضبط';
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get autoStart => 'بدء المرحلة التالية تلقائيًا';
+
+  @override
+  String get preset => 'مدة الجلسة';
+
+  @override
+  String get taskTitle => 'ما الذي تريد إنجازه؟';
+
+  @override
+  String get taskNotes => 'ملاحظات (اختياري)';
+
+  @override
+  String get dueDate => 'تاريخ الاستحقاق';
+
+  @override
+  String get dueDateNone => 'بلا تاريخ';
+
+  @override
+  String get priority => 'الأولوية';
+
+  @override
+  String get priorityLow => 'منخفضة';
+
+  @override
+  String get priorityMedium => 'متوسطة';
+
+  @override
+  String get priorityHigh => 'مرتفعة';
+
+  @override
+  String get filterToday => 'اليوم';
+
+  @override
+  String get filterUpcoming => 'القادمة';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get filterCompleted => 'المكتملة';
+
+  @override
+  String get overdue => 'متأخرة';
+
+  @override
+  String get taskEmptyTitle => 'لديك مساحة أوسع للتنفس';
+
+  @override
+  String get taskEmptyBody => 'أضف مهمة واجعل يومك أسهل.';
+
+  @override
+  String get validationRequired => 'يرجى إدخال اسم.';
+
+  @override
+  String get chooseDate => 'اختر التاريخ';
+
+  @override
+  String get clearDate => 'مسح التاريخ';
+
+  @override
+  String get taskSaved => 'تم حفظ المهمة';
+
+  @override
+  String get taskDeleted => 'تم حذف المهمة';
+
+  @override
+  String get taskCompleted => 'اكتملت المهمة';
+
+  @override
+  String get taskReopened => 'أُعيد فتح المهمة';
+
+  @override
+  String get habitName => 'اسم العادة';
+
+  @override
+  String get frequency => 'التكرار';
+
+  @override
+  String get daily => 'يوميًا';
+
+  @override
+  String get weekly => 'أسبوعيًا';
+
+  @override
+  String get monthly => 'شهريًا';
+
+  @override
+  String get interval => 'التكرار كل';
+
+  @override
+  String get targetPerDay => 'عدد المرات في اليوم';
+
+  @override
+  String get monthDay => 'يوم من الشهر';
+
+  @override
+  String get habitEmptyTitle => 'ابدأ بعادة بسيطة';
+
+  @override
+  String get habitEmptyBody =>
+      'أنشئ عادة وسيعرضها وقتي تلقائيًا في أيام استحقاقها.';
+
+  @override
+  String get habitCompleted => 'تم حفظ التقدم';
+
+  @override
+  String get habitArchived => 'تمت أرشفة العادة';
+
+  @override
+  String get habitSaved => 'تمت إضافة العادة';
+
+  @override
+  String get minutesShort => 'دقيقة';
+
+  @override
+  String get daysShort => 'ي';
+
+  @override
+  String get bestStreak => 'أفضل سلسلة';
+
+  @override
+  String get sessionsToday => 'جلسات اليوم';
+
+  @override
+  String get active => 'النشطة';
+
+  @override
+  String get archived => 'المؤرشفة';
+
+  @override
+  String get dueToday => 'مستحقة اليوم';
+
+  @override
+  String get notDueToday => 'غير مجدولة اليوم';
+
+  @override
+  String get calendar => 'التقويم';
+
+  @override
+  String get completionRate => 'إنجاز';
 }

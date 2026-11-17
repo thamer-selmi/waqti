@@ -69,5 +69,195 @@ class AppLocalizationsEn extends AppLocalizations {
   String get done => 'Done';
 
   @override
-  String get comingSoon => 'Coming soon';
+  String get today => 'Today';
+
+  @override
+  String get focusMinutes => 'Focus minutes';
+
+  @override
+  String get tasksDue => 'Tasks due';
+
+  @override
+  String get habitsDue => 'Habits due';
+
+  @override
+  String get currentStreak => 'Current streak';
+
+  @override
+  String get startFocus => 'Start focusing';
+
+  @override
+  String get noTasksToday => 'Nothing on your list today';
+
+  @override
+  String get noHabitsToday => 'No habits due today';
+
+  @override
+  String get noSessionsYet => 'Your completed focus sessions will appear here.';
+
+  @override
+  String get phaseFocus => 'Focus session';
+
+  @override
+  String get phaseShortBreak => 'Short break';
+
+  @override
+  String get phaseLongBreak => 'Long break';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get resume => 'Resume';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get autoStart => 'Auto-start next phase';
+
+  @override
+  String get preset => 'Session length';
+
+  @override
+  String get taskTitle => 'What needs doing?';
+
+  @override
+  String get taskNotes => 'Notes (optional)';
+
+  @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get dueDateNone => 'No due date';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get filterToday => 'Today';
+
+  @override
+  String get filterUpcoming => 'Upcoming';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterCompleted => 'Completed';
+
+  @override
+  String get overdue => 'Overdue';
+
+  @override
+  String get taskEmptyTitle => 'A little more breathing room';
+
+  @override
+  String get taskEmptyBody => 'Add a task and make today feel manageable.';
+
+  @override
+  String get validationRequired => 'Please enter a name.';
+
+  @override
+  String get chooseDate => 'Choose date';
+
+  @override
+  String get clearDate => 'Clear date';
+
+  @override
+  String get taskSaved => 'Task saved';
+
+  @override
+  String get taskDeleted => 'Task deleted';
+
+  @override
+  String get taskCompleted => 'Task completed';
+
+  @override
+  String get taskReopened => 'Task reopened';
+
+  @override
+  String get habitName => 'Habit name';
+
+  @override
+  String get frequency => 'Repeat';
+
+  @override
+  String get daily => 'Daily';
+
+  @override
+  String get weekly => 'Weekly';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get interval => 'Repeat every';
+
+  @override
+  String get targetPerDay => 'Times per day';
+
+  @override
+  String get monthDay => 'Day of month';
+
+  @override
+  String get habitEmptyTitle => 'Build a small routine';
+
+  @override
+  String get habitEmptyBody =>
+      'Create a habit and Waqti will bring it back when it is due.';
+
+  @override
+  String get habitCompleted => 'Progress saved';
+
+  @override
+  String get habitArchived => 'Habit archived';
+
+  @override
+  String get habitSaved => 'Habit added';
+
+  @override
+  String get minutesShort => 'min';
+
+  @override
+  String get daysShort => 'd';
+
+  @override
+  String get bestStreak => 'Best streak';
+
+  @override
+  String get sessionsToday => 'Sessions today';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get archived => 'Archived';
+
+  @override
+  String get dueToday => 'Due today';
+
+  @override
+  String get notDueToday => 'Not scheduled today';
+
+  @override
+  String get calendar => 'Calendar';
+
+  @override
+  String get completionRate => 'completion';
 }

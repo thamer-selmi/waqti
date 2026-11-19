@@ -601,15 +601,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'completion'**
   String get completionRate;
+
+  /// No description provided for @languageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how Waqti speaks to you.'**
   String get languageHint;
+
+  /// No description provided for @themeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Match your preferred viewing conditions.'**
   String get themeHint;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time stays yours'**
   String get privacyTitle;
+
+  /// No description provided for @privacyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks and habits are saved on this device.'**
   String get privacyHint;
+
+  /// No description provided for @every.
+  ///
+  /// In en, this message translates to:
+  /// **'Every'**
   String get every;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
   String get days;
+
+  /// No description provided for @weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'weeks'**
   String get weeks;
+
+  /// No description provided for @months.
+  ///
+  /// In en, this message translates to:
+  /// **'months'**
   String get months;
+
+  /// No description provided for @recentSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent sessions'**
   String get recentSessions;
+
+  /// No description provided for @filterPriorityAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All priorities'**
+  String get filterPriorityAll;
+
+  /// No description provided for @timerSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer settings'**
+  String get timerSettings;
+
+  /// No description provided for @focusDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus duration'**
+  String get focusDuration;
+
+  /// No description provided for @cyclesBeforeLongBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sessions before long break'**
+  String get cyclesBeforeLongBreak;
+
+  /// No description provided for @timerSettingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving applies these values and resets the current phase.'**
+  String get timerSettingsHint;
+
+  /// No description provided for @timerRangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid value within the allowed range.'**
+  String get timerRangeError;
+
+  /// No description provided for @custom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get custom;
+
+  /// No description provided for @deleteHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this habit?'**
+  String get deleteHabitTitle;
+
+  /// No description provided for @deleteHabitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes the habit and its progress.'**
+  String get deleteHabitBody;
+
+  /// No description provided for @habitDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit deleted'**
+  String get habitDeleted;
+
+  /// No description provided for @statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress statistics'**
+  String get statistics;
+
+  /// No description provided for @todayProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed today'**
+  String get todayProgress;
+
+  /// No description provided for @monthlyConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day consistency'**
+  String get monthlyConsistency;
+
+  /// No description provided for @habitsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'habits'**
+  String get habitsCompleted;
+
+  /// No description provided for @habitOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit options'**
+  String get habitOptions;
 }
 
 class _AppLocalizationsDelegate

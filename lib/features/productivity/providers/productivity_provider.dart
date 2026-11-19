@@ -30,21 +30,22 @@ class ProductivityState {
     List<FocusSession>? sessions,
     FocusTimer? timer,
     bool? autoStartNext,
-  }) => ProductivityState(
-    tasks: tasks ?? this.tasks,
-    habits: habits ?? this.habits,
-    sessions: sessions ?? this.sessions,
-    timer: timer ?? this.timer,
-    autoStartNext: autoStartNext ?? this.autoStartNext,
-  );
+  }) =>
+      ProductivityState(
+        tasks: tasks ?? this.tasks,
+        habits: habits ?? this.habits,
+        sessions: sessions ?? this.sessions,
+        timer: timer ?? this.timer,
+        autoStartNext: autoStartNext ?? this.autoStartNext,
+      );
 
   Map<String, Object?> toJson() => {
-    'tasks': tasks.map((item) => item.toJson()).toList(),
-    'habits': habits.map((item) => item.toJson()).toList(),
-    'sessions': sessions.map((item) => item.toJson()).toList(),
-    'timer': timer.toJson(),
-    'autoStartNext': autoStartNext,
-  };
+        'tasks': tasks.map((item) => item.toJson()).toList(),
+        'habits': habits.map((item) => item.toJson()).toList(),
+        'sessions': sessions.map((item) => item.toJson()).toList(),
+        'timer': timer.toJson(),
+        'autoStartNext': autoStartNext,
+      };
 
   factory ProductivityState.fromJson(Map<String, Object?> json) =>
       ProductivityState(
@@ -176,6 +177,13 @@ class ProductivityNotifier extends Notifier<ProductivityState> {
     await updateHabit(habit.copyWith(archivedAt: DateTime.now()));
   }
 
+  Future<void> deleteHabit(String id) async {
+    state = state.copyWith(
+      habits: state.habits.where((habit) => habit.id != id).toList(),
+    );
+    await _persist();
+  }
+
   Future<void> toggleHabit(HabitItem habit, DateTime date) async {
     final count = habit.countOn(date);
     final next = count >= habit.targetPerDay ? 0 : count + 1;
@@ -191,7 +199,31 @@ class ProductivityNotifier extends Notifier<ProductivityState> {
     final selected = index.clamp(0, 2).toInt();
     final next = FocusTimer(
       presetIndex: selected,
+      focusMinutes: FocusTimer.presets[selected].$1,
+      shortBreakMinutes: FocusTimer.presets[selected].$2,
+      longBreakMinutes: FocusTimer.presets[selected].$3,
+      cyclesBeforeLongBreak: state.timer.cyclesBeforeLongBreak,
       pausedSeconds: FocusTimer.presets[selected].$1 * 60,
+    );
+    state = state.copyWith(timer: next);
+    await _persist();
+  }
+
+  Future<void> updateTimerSettings({
+    required int focusMinutes,
+    required int shortBreakMinutes,
+    required int longBreakMinutes,
+    required int cyclesBeforeLongBreak,
+  }) async {
+    final timer = state.timer;
+    final next = FocusTimer(
+      presetIndex: timer.presetIndex,
+      isCustom: true,
+      focusMinutes: focusMinutes.clamp(1, 180).toInt(),
+      shortBreakMinutes: shortBreakMinutes.clamp(1, 60).toInt(),
+      longBreakMinutes: longBreakMinutes.clamp(1, 60).toInt(),
+      cyclesBeforeLongBreak: cyclesBeforeLongBreak.clamp(1, 12).toInt(),
+      pausedSeconds: focusMinutes.clamp(1, 180).toInt() * 60,
     );
     state = state.copyWith(timer: next);
     await _persist();
@@ -229,7 +261,12 @@ class ProductivityNotifier extends Notifier<ProductivityState> {
     state = state.copyWith(
       timer: FocusTimer(
         presetIndex: state.timer.presetIndex,
-        pausedSeconds: FocusTimer.presets[state.timer.presetIndex].$1 * 60,
+        isCustom: state.timer.isCustom,
+        focusMinutes: state.timer.focusMinutes,
+        shortBreakMinutes: state.timer.shortBreakMinutes,
+        longBreakMinutes: state.timer.longBreakMinutes,
+        cyclesBeforeLongBreak: state.timer.cyclesBeforeLongBreak,
+        pausedSeconds: state.timer.focusMinutes * 60,
       ),
     );
     await _persist();
@@ -274,8 +311,13 @@ class ProductivityNotifier extends Notifier<ProductivityState> {
     FocusPhase nextPhase;
     var cycle = timer.cycle;
     if (timer.phase == FocusPhase.focus) {
-      cycle = (cycle + 1) % 4;
-      nextPhase = cycle == 0 ? FocusPhase.longBreak : FocusPhase.shortBreak;
+      cycle++;
+      if (cycle >= timer.cyclesBeforeLongBreak) {
+        cycle = 0;
+        nextPhase = FocusPhase.longBreak;
+      } else {
+        nextPhase = FocusPhase.shortBreak;
+      }
     } else {
       nextPhase = FocusPhase.focus;
     }
@@ -292,5 +334,5 @@ class ProductivityNotifier extends Notifier<ProductivityState> {
 
 final productivityProvider =
     NotifierProvider<ProductivityNotifier, ProductivityState>(
-      ProductivityNotifier.new,
-    );
+  ProductivityNotifier.new,
+);

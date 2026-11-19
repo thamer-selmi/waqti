@@ -35,9 +35,6 @@ class FocusScreen extends ConsumerWidget {
       0,
       (total, session) => total + session.durationSeconds ~/ 60,
     );
-    final presetLabels =
-        FocusTimer.presets.map((preset) => '${preset.$1}').toList();
-
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabFocus)),
       body: Theme(
@@ -58,33 +55,61 @@ class FocusScreen extends ConsumerWidget {
                     FocusTimerDial(
                       timer: timer,
                       color: color,
-                      cycleLabel: '${timer.cycle + 1} / 4',
+                      cycleLabel:
+                          '${timer.cycle + 1} / ${timer.cyclesBeforeLongBreak}',
                     ),
                     const SizedBox(height: 24),
-                    Text(
-                      l10n.preset,
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    const SizedBox(height: 10),
-                    SegmentedButton<int>(
-                      showSelectedIcon: false,
-                      segments: [
-                        for (var index = 0;
-                            index < presetLabels.length;
-                            index++)
-                          ButtonSegment(
-                            value: index,
-                            label: Text(
-                              '${presetLabels[index]} ${l10n.minutesShort}',
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l10n.preset,
+                            style: Theme.of(context).textTheme.labelLarge,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: l10n.timerSettings,
+                          onPressed: () => showDialog<void>(
+                            context: context,
+                            builder: (context) => _TimerSettingsDialog(
+                              timer: timer,
                             ),
                           ),
+                          icon: const Icon(Icons.tune_rounded),
+                        ),
                       ],
-                      selected: {timer.presetIndex},
-                      onSelectionChanged: timer.isRunning
-                          ? null
-                          : (value) => ref
-                              .read(productivityProvider.notifier)
-                              .setPreset(value.first),
+                    ),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        for (var index = 0;
+                            index < FocusTimer.presets.length;
+                            index++)
+                          ChoiceChip(
+                            label: Text(
+                              '${FocusTimer.presets[index].$1} ${l10n.minutesShort}',
+                            ),
+                            selected:
+                                !timer.isCustom && timer.presetIndex == index,
+                            onSelected: timer.isRunning
+                                ? null
+                                : (_) => ref
+                                    .read(productivityProvider.notifier)
+                                    .setPreset(index),
+                          ),
+                        ChoiceChip(
+                          label: Text(l10n.custom),
+                          selected: timer.isCustom,
+                          onSelected: (_) => showDialog<void>(
+                            context: context,
+                            builder: (context) => _TimerSettingsDialog(
+                              timer: timer,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 20),
                     Wrap(
@@ -309,6 +334,139 @@ class _FocusTimerDialState extends ConsumerState<FocusTimerDial>
         ],
       ),
     );
+  }
+}
+
+class _TimerSettingsDialog extends ConsumerStatefulWidget {
+  const _TimerSettingsDialog({required this.timer});
+
+  final FocusTimer timer;
+
+  @override
+  ConsumerState<_TimerSettingsDialog> createState() =>
+      _TimerSettingsDialogState();
+}
+
+class _TimerSettingsDialogState extends ConsumerState<_TimerSettingsDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _focusController;
+  late final TextEditingController _shortBreakController;
+  late final TextEditingController _longBreakController;
+  late final TextEditingController _cyclesController;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusController = TextEditingController(
+      text: '${widget.timer.focusMinutes}',
+    );
+    _shortBreakController = TextEditingController(
+      text: '${widget.timer.shortBreakMinutes}',
+    );
+    _longBreakController = TextEditingController(
+      text: '${widget.timer.longBreakMinutes}',
+    );
+    _cyclesController = TextEditingController(
+      text: '${widget.timer.cyclesBeforeLongBreak}',
+    );
+  }
+
+  @override
+  void dispose() {
+    _focusController.dispose();
+    _shortBreakController.dispose();
+    _longBreakController.dispose();
+    _cyclesController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.timerSettings),
+      content: SingleChildScrollView(
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.timerSettingsHint,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+              ),
+              const SizedBox(height: 16),
+              _durationField(
+                controller: _focusController,
+                label: l10n.focusDuration,
+                max: 180,
+                suffix: l10n.minutesShort,
+              ),
+              const SizedBox(height: 10),
+              _durationField(
+                controller: _shortBreakController,
+                label: l10n.phaseShortBreak,
+                max: 60,
+                suffix: l10n.minutesShort,
+              ),
+              const SizedBox(height: 10),
+              _durationField(
+                controller: _longBreakController,
+                label: l10n.phaseLongBreak,
+                max: 60,
+                suffix: l10n.minutesShort,
+              ),
+              const SizedBox(height: 10),
+              _durationField(
+                controller: _cyclesController,
+                label: l10n.cyclesBeforeLongBreak,
+                max: 12,
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(onPressed: _save, child: Text(l10n.save)),
+      ],
+    );
+  }
+
+  Widget _durationField({
+    required TextEditingController controller,
+    required String label,
+    required int max,
+    String? suffix,
+  }) =>
+      TextFormField(
+        controller: controller,
+        keyboardType: TextInputType.number,
+        decoration: InputDecoration(labelText: label, suffixText: suffix),
+        validator: (value) {
+          final number = int.tryParse(value ?? '');
+          if (number == null || number < 1 || number > max) {
+            return context.l10n.timerRangeError;
+          }
+          return null;
+        },
+      );
+
+  Future<void> _save() async {
+    if (!_formKey.currentState!.validate()) return;
+    await ref.read(productivityProvider.notifier).updateTimerSettings(
+          focusMinutes: int.parse(_focusController.text),
+          shortBreakMinutes: int.parse(_shortBreakController.text),
+          longBreakMinutes: int.parse(_longBreakController.text),
+          cyclesBeforeLongBreak: int.parse(_cyclesController.text),
+        );
+    if (mounted) Navigator.of(context).pop();
   }
 }
 

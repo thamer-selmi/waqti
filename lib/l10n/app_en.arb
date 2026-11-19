@@ -92,5 +92,20 @@
   "days": "days",
   "weeks": "weeks",
   "months": "months",
-  "recentSessions": "Recent sessions"
+  "recentSessions": "Recent sessions",
+  "filterPriorityAll": "All priorities",
+  "timerSettings": "Timer settings",
+  "focusDuration": "Focus duration",
+  "cyclesBeforeLongBreak": "Focus sessions before long break",
+  "timerSettingsHint": "Saving applies these values and resets the current phase.",
+  "timerRangeError": "Enter a valid value within the allowed range.",
+  "custom": "Custom",
+  "deleteHabitTitle": "Delete this habit?",
+  "deleteHabitBody": "This permanently removes the habit and its progress.",
+  "habitDeleted": "Habit deleted",
+  "statistics": "Progress statistics",
+  "todayProgress": "Completed today",
+  "monthlyConsistency": "30-day consistency",
+  "habitsCompleted": "habits",
+  "habitOptions": "Habit options"
 }

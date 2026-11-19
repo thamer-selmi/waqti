@@ -260,22 +260,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get completionRate => 'completion';
+
   @override
   String get languageHint => 'Choose how Waqti speaks to you.';
+
   @override
   String get themeHint => 'Match your preferred viewing conditions.';
+
   @override
   String get privacyTitle => 'Your time stays yours';
+
   @override
   String get privacyHint => 'Tasks and habits are saved on this device.';
+
   @override
   String get every => 'Every';
+
   @override
   String get days => 'days';
+
   @override
   String get weeks => 'weeks';
+
   @override
   String get months => 'months';
+
   @override
   String get recentSessions => 'Recent sessions';
+
+  @override
+  String get filterPriorityAll => 'All priorities';
+
+  @override
+  String get timerSettings => 'Timer settings';
+
+  @override
+  String get focusDuration => 'Focus duration';
+
+  @override
+  String get cyclesBeforeLongBreak => 'Focus sessions before long break';
+
+  @override
+  String get timerSettingsHint =>
+      'Saving applies these values and resets the current phase.';
+
+  @override
+  String get timerRangeError => 'Enter a valid value within the allowed range.';
+
+  @override
+  String get custom => 'Custom';
+
+  @override
+  String get deleteHabitTitle => 'Delete this habit?';
+
+  @override
+  String get deleteHabitBody =>
+      'This permanently removes the habit and its progress.';
+
+  @override
+  String get habitDeleted => 'Habit deleted';
+
+  @override
+  String get statistics => 'Progress statistics';
+
+  @override
+  String get todayProgress => 'Completed today';
+
+  @override
+  String get monthlyConsistency => '30-day consistency';
+
+  @override
+  String get habitsCompleted => 'habits';
+
+  @override
+  String get habitOptions => 'Habit options';
 }

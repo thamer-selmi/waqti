@@ -18,6 +18,7 @@ class TasksScreen extends ConsumerStatefulWidget {
 
 class _TasksScreenState extends ConsumerState<TasksScreen> {
   _TaskFilter _filter = _TaskFilter.today;
+  TaskPriority? _priorityFilter;
   bool _showCalendar = false;
   DateTime _selectedDate = DateTime.now();
   DateTime _visibleMonth = DateTime(DateTime.now().year, DateTime.now().month);
@@ -29,21 +30,24 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     final today = DateTime.now();
     final all = [...state.tasks]..sort(_compareTasks);
     final filtered = all.where((task) {
-      switch (_filter) {
-        case _TaskFilter.today:
-          return !task.isDone &&
-              task.dueAt != null &&
-              !_dateOnly(task.dueAt!).isAfter(_dateOnly(today));
-        case _TaskFilter.upcoming:
-          return !task.isDone &&
-              task.dueAt != null &&
-              _dateOnly(task.dueAt!).isAfter(_dateOnly(today));
-        case _TaskFilter.all:
-          return !task.isDone;
-        case _TaskFilter.completed:
-          return task.isDone;
-      }
+      final matchesTime = switch (_filter) {
+        _TaskFilter.today => !task.isDone &&
+            task.dueAt != null &&
+            !_dateOnly(task.dueAt!).isAfter(_dateOnly(today)),
+        _TaskFilter.upcoming => !task.isDone &&
+            task.dueAt != null &&
+            _dateOnly(task.dueAt!).isAfter(_dateOnly(today)),
+        _TaskFilter.all => !task.isDone,
+        _TaskFilter.completed => task.isDone,
+      };
+      return matchesTime &&
+          (_priorityFilter == null || task.priority == _priorityFilter);
     }).toList();
+    final priorityFiltered = all
+        .where(
+          (task) => _priorityFilter == null || task.priority == _priorityFilter,
+        )
+        .toList();
     final color = context.sectionColors.tasks;
 
     return Scaffold(
@@ -85,10 +89,32 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                 ],
               ),
             ),
+          SizedBox(
+            height: 54,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 2, 16, 8),
+              children: [
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 8),
+                    child: Text(
+                      l10n.priority,
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                  ),
+                ),
+                _priorityChip(null, l10n.filterPriorityAll),
+                _priorityChip(TaskPriority.low, l10n.priorityLow),
+                _priorityChip(TaskPriority.medium, l10n.priorityMedium),
+                _priorityChip(TaskPriority.high, l10n.priorityHigh),
+              ],
+            ),
+          ),
           Expanded(
             child: _showCalendar
                 ? _CalendarAgenda(
-                    tasks: all,
+                    tasks: priorityFiltered,
                     selectedDate: _selectedDate,
                     visibleMonth: _visibleMonth,
                     onSelectDate: (date) =>
@@ -192,6 +218,15 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
           label: Text(label),
           selected: _filter == filter,
           onSelected: (_) => setState(() => _filter = filter),
+        ),
+      );
+
+  Widget _priorityChip(TaskPriority? priority, String label) => Padding(
+        padding: const EdgeInsetsDirectional.only(end: 8),
+        child: ChoiceChip(
+          label: Text(label),
+          selected: _priorityFilter == priority,
+          onSelected: (_) => setState(() => _priorityFilter = priority),
         ),
       );
 

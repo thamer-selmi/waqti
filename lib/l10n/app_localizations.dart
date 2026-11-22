@@ -601,14 +601,59 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'completion'**
   String get completionRate;
+
+  /// No description provided for @languageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how Waqti speaks to you.'**
   String get languageHint;
+
+  /// No description provided for @themeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Match your preferred viewing conditions.'**
   String get themeHint;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time stays yours'**
   String get privacyTitle;
+
+  /// No description provided for @privacyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks and habits are saved on this device.'**
   String get privacyHint;
+
+  /// No description provided for @every.
+  ///
+  /// In en, this message translates to:
+  /// **'Every'**
   String get every;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
   String get days;
+
+  /// No description provided for @weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'weeks'**
   String get weeks;
+
+  /// No description provided for @months.
+  ///
+  /// In en, this message translates to:
+  /// **'months'**
   String get months;
+
+  /// No description provided for @recentSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent sessions'**
   String get recentSessions;
 }
 

@@ -22,22 +22,11 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-
+  flutter_launcher_icons: ^0.14.4
 flutter:
   uses-material-design: true
   generate: true # enables flutter gen-l10n (see l10n.yaml)
-
-  # Fonts are bundled (no runtime downloads -> keeps the app fully offline).
-  # Download Inter and Cairo (OFL license), put the .ttf files in assets/fonts/,
-  # then uncomment this block.
-  # fonts:
-  #   - family: Inter
-  #     fonts:
-  #       - asset: assets/fonts/Inter-Regular.ttf
-  #       - asset: assets/fonts/Inter-SemiBold.ttf
-  #         weight: 600
-  #   - family: Cairo
-  #     fonts:
-  #       - asset: assets/fonts/Cairo-Regular.ttf
-  #       - asset: assets/fonts/Cairo-SemiBold.ttf
-  #         weight: 600
+flutter_launcher_icons:
+  image_path: "assets/images/logo.png"
+  android: true 
+  ios: true      

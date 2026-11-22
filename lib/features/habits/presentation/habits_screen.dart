@@ -22,6 +22,8 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
     final l10n = context.l10n;
     final state = ref.watch(productivityProvider);
     final today = DateTime.now();
+    final activeHabits =
+        state.habits.where((habit) => habit.archivedAt == null).toList();
     final habits = state.habits
         .where((habit) => (habit.archivedAt != null) == _showArchived)
         .toList()
@@ -29,8 +31,28 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
         (first, second) =>
             first.name.toLowerCase().compareTo(second.name.toLowerCase()),
       );
-    final dueCount =
-        state.habits.where((habit) => habit.occursOn(today)).length;
+    final dueHabits =
+        activeHabits.where((habit) => habit.occursOn(today)).toList();
+    final completedToday = dueHabits
+        .where((habit) => habit.countOn(today) >= habit.targetPerDay)
+        .length;
+    final todayProgress =
+        dueHabits.isEmpty ? 0.0 : completedToday / dueHabits.length;
+    final from = DateTime(today.year, today.month, today.day - 29);
+    final lastMonthDueOccurrences = [
+      for (final habit in activeHabits)
+        for (final date in dueDatesBetween(habit, from, today)) (habit, date),
+    ];
+    final completedThisMonth = lastMonthDueOccurrences
+        .where(
+          (occurrence) =>
+              occurrence.$1.countOn(occurrence.$2) >=
+              occurrence.$1.targetPerDay,
+        )
+        .length;
+    final monthlyConsistency = lastMonthDueOccurrences.isEmpty
+        ? 0.0
+        : completedThisMonth / lastMonthDueOccurrences.length;
     final color = context.sectionColors.habits;
 
     return Scaffold(
@@ -59,10 +81,20 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
                   ),
                 ),
                 const SizedBox(width: 12),
-                _DueCount(value: dueCount, color: color),
+                _DueCount(value: dueHabits.length, color: color),
               ],
             ),
           ),
+          if (!_showArchived && activeHabits.isNotEmpty)
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 12),
+              child: _HabitStatisticsCard(
+                dueToday: dueHabits.length,
+                completedToday: completedToday,
+                todayProgress: todayProgress,
+                monthlyConsistency: monthlyConsistency,
+              ),
+            ),
           Expanded(
             child: habits.isEmpty
                 ? _HabitEmptyState(archived: _showArchived)
@@ -84,6 +116,7 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
                       onEdit: () => _openEditor(context, habit: habits[index]),
                       onArchive: () => _archive(habits[index]),
                       onRestore: () => _restore(habits[index]),
+                      onDelete: () => _deleteHabit(habits[index]),
                     ),
                   ),
           ),
@@ -126,6 +159,147 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
         .read(productivityProvider.notifier)
         .updateHabit(habit.copyWith(clearArchivedAt: true));
   }
+
+  Future<void> _deleteHabit(HabitItem habit) async {
+    final l10n = context.l10n;
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.deleteHabitTitle),
+        content: Text(l10n.deleteHabitBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton.tonal(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (shouldDelete != true || !mounted) return;
+    await ref.read(productivityProvider.notifier).deleteHabit(habit.id);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.habitDeleted)));
+  }
+}
+
+class _HabitStatisticsCard extends StatelessWidget {
+  const _HabitStatisticsCard({
+    required this.dueToday,
+    required this.completedToday,
+    required this.todayProgress,
+    required this.monthlyConsistency,
+  });
+
+  final int dueToday;
+  final int completedToday;
+  final double todayProgress;
+  final double monthlyConsistency;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final color = context.sectionColors.habits;
+    final percent = NumberFormat.percentPattern(
+      Localizations.localeOf(context).toString(),
+    ).format(monthlyConsistency);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.insights_rounded, color: color),
+                const SizedBox(width: 8),
+                Text(l10n.statistics,
+                    style: Theme.of(context).textTheme.titleMedium),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: _HabitStatistic(
+                    label: l10n.todayProgress,
+                    value: '$completedToday / $dueToday',
+                    color: color,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _HabitStatistic(
+                    label: l10n.monthlyConsistency,
+                    value: percent,
+                    color: color,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: todayProgress,
+                minHeight: 7,
+                color: color,
+                backgroundColor: color.withValues(alpha: 0.13),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              '$completedToday / $dueToday ${l10n.habitsCompleted}',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HabitStatistic extends StatelessWidget {
+  const _HabitStatistic({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            value,
+            style: Theme.of(context)
+                .textTheme
+                .titleLarge
+                ?.copyWith(color: color, fontWeight: FontWeight.w700),
+          ),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+          ),
+        ],
+      );
 }
 
 class _DueCount extends StatelessWidget {
@@ -163,6 +337,7 @@ class _HabitCard extends StatelessWidget {
     required this.onEdit,
     required this.onArchive,
     required this.onRestore,
+    required this.onDelete,
   });
 
   final HabitItem habit;
@@ -170,6 +345,7 @@ class _HabitCard extends StatelessWidget {
   final VoidCallback onEdit;
   final VoidCallback onArchive;
   final VoidCallback onRestore;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -315,12 +491,21 @@ class _HabitCard extends StatelessWidget {
                 icon: const Icon(Icons.unarchive_outlined),
               ),
             PopupMenuButton<String>(
-              tooltip: l10n.edit,
-              onSelected: (value) => value == 'edit' ? onEdit() : onArchive(),
+              tooltip: l10n.habitOptions,
+              onSelected: (value) {
+                if (value == 'edit') {
+                  onEdit();
+                } else if (value == 'archive') {
+                  onArchive();
+                } else {
+                  onDelete();
+                }
+              },
               itemBuilder: (context) => [
                 PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
                 if (habit.archivedAt == null)
                   PopupMenuItem(value: 'archive', child: Text(l10n.archived)),
+                PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
               ],
             ),
           ],

@@ -1,60 +1,144 @@
 # Waqti | وقتي
 
-**Focus. Plan. Repeat.** A private productivity companion built with Flutter for English and Arabic speakers.
+> **Focus. Plan. Repeat.**
 
-Waqti brings a focus timer, a practical task list, and repeatable habits together in one calm, mobile-friendly app. It supports light and dark themes, right-to-left Arabic layouts, and local persistence.
+Waqti is a privacy-first productivity app for managing focus sessions, tasks, and recurring habits in one place. Built with Flutter, it supports English and Arabic, including right-to-left layouts and light or dark appearance.
 
-## Features
+## What Waqti does
 
-- **Focus:** timestamp-based Pomodoro timer, three presets, short and long breaks, optional automatic phase starts, and a daily session history.
-- **Tasks:** create, edit, prioritize, and complete tasks; add due dates; use a month calendar with task markers and a selected-day agenda; sort into Today, Upcoming, All, and Completed; swipe to complete or delete and undo a deletion.
-- **Habits:** daily, selected weekdays, or monthly schedules; every-N-day/week/month intervals; per-day targets; completion tracking; streaks; and archive/restore.
-- **Home:** today’s focus time, due task and habit counts, quick completion, and a shortcut into Focus.
-- **Preferences:** English or Arabic, system/light/dark appearance, remembered on this device.
-- **Privacy:** no account, analytics, or app network requests. Productivity records are stored on device.
+### Focus
 
-## Run locally
+- Run a Pomodoro-style focus timer with focus, short-break, and long-break phases.
+- Choose a preset or set custom lengths for every phase.
+- Choose how many focus sessions happen before a long break.
+- Pause, resume, reset, or skip a phase.
+- Keep the timer accurate after leaving and returning to the app by calculating time from the saved phase end time.
+- Review today’s completed focus time and recent sessions.
 
-Install the Flutter SDK, then from the project folder run:
+### Tasks
 
-```sh
+- Add tasks with notes, due dates, and low, medium, or high priority.
+- Browse tasks by Today, Upcoming, All, or Completed.
+- Filter any task view by priority.
+- Use the month calendar to see task markers and view a selected day’s agenda.
+- Swipe to complete or delete tasks, with an undo action after deletion.
+
+### Habits
+
+- Create daily, weekly, or monthly habits.
+- Set intervals, selected weekdays, day-of-month schedules, and a daily target count.
+- Track completion, current streak, best streak, and recent consistency.
+- See a summary of today’s habit progress and 30-day consistency.
+- Archive a habit to keep its history, restore it later, or permanently delete it and its progress.
+
+### Personal experience
+
+- English and Arabic, including RTL support.
+- System, light, and dark themes.
+- Responsive bottom navigation on phones and navigation rail on larger screens.
+- Local-only data storage with no account or analytics.
+
+## Screenshots
+
+Add your screenshots here before publishing the repository.
+
+| Home | Focus | Tasks | Habits |
+| --- | --- | --- | --- |
+| `docs/screenshots/home.png` | `docs/screenshots/focus.png` | `docs/screenshots/tasks.png` | `docs/screenshots/habits.png` |
+
+## Tech stack
+
+| Area | Technology |
+| --- | --- |
+| Framework | Flutter and Dart |
+| State | Riverpod |
+| Navigation | go_router |
+| Storage | shared_preferences |
+| Localization | Flutter localization and intl |
+| UI | Material 3 |
+
+## Getting started
+
+### Requirements
+
+- Flutter SDK compatible with Dart `^3.6.0`
+- Android Studio, Xcode, or a supported Flutter device/browser target
+
+### Run the app
+
+```bash
+git clone https://github.com/<your-username>/waqti.git
+cd waqti
 flutter pub get
 flutter run
 ```
 
-To generate localization files after changing the ARB translations:
+### Useful commands
 
-```sh
+```bash
+# Check code quality
+flutter analyze
+
+# Run tests
+flutter test
+
+# Regenerate localization code after changing an ARB file
 flutter gen-l10n
-```
 
-The project currently targets Android, iOS, web, and desktop through Flutter. The experience is designed primarily for phones.
+# Build an Android release APK
+flutter build apk --release
+```
 
 ## Project structure
 
 ```text
 lib/
-├── app/                 # App shell, routes, theme
-├── core/                # Shared providers and helpers
-├── domain/              # Task, habit, focus models and statistics
-├── features/            # Home, Focus, Tasks, Habits, Settings, local state
-└── l10n/                # English and Arabic translations
+├── app/                         # App shell, router, theme
+├── core/                        # Shared providers and utilities
+├── domain/
+│   ├── entities/                # Task, habit, and focus models
+│   └── usecases/                # Recurrence and habit statistics
+├── features/
+│   ├── home/                    # Daily dashboard
+│   ├── pomodoro/                # Focus timer and session history
+│   ├── tasks/                   # Task list and calendar
+│   ├── habits/                  # Habit tracking and progress
+│   ├── settings/                # Language and appearance preferences
+│   └── productivity/            # Local state and persistence
+└── l10n/                        # English and Arabic translations
 ```
+
+## Architecture
 
 ```mermaid
 flowchart TD
-  UI[Flutter screens] --> State[Riverpod productivity state]
-  State --> Domain[Task, habit and focus models]
-  State --> Local[On-device preferences]
-  UI --> L10n[English and Arabic localization]
+  Screens[Flutter screens] --> State[Riverpod state]
+  State --> Domain[Domain entities and use cases]
+  State --> Storage[Local device storage]
+  Screens --> L10n[English and Arabic localization]
 ```
 
-## Local data
+## Privacy
 
-The current release serializes task, habit, timer, and session state into the platform’s local preferences store. Nothing is sent to a server. This is appropriate for the current personal-use feature set; a SQLite-backed store and validated backup/import flow are the next persistence steps for larger datasets and migration support.
+Waqti does not require an account and does not include analytics or a backend service. Tasks, habits, focus settings, and session history are stored locally on the device.
 
-The timer stores its phase end time instead of decrementing a value in the background. When Waqti is opened again, it recalculates the remaining time and moves to the next phase if the current one ended. Local end-of-phase notifications are not enabled yet, so the app must be opened to see a completed phase reflected in the session history.
+## Current storage model
+
+The app currently stores productivity data using the platform’s local preferences store. This keeps setup simple and private for a personal productivity app. SQLite storage, backup/export, reminders, and notifications are planned improvements for a future release.
+
+## Roadmap
+
+- [ ] Local notifications for focus phases and reminders
+- [ ] Task recurrence and reminders
+- [ ] Habit history calendar and charts
+- [ ] Backup and restore
+- [ ] SQLite persistence for larger datasets
+- [ ] Automated test coverage and CI
+
+## Contributing
+
+Contributions and feedback are welcome. For a feature request or bug report, please open an issue with a clear description and steps to reproduce when relevant.
 
 ## License
 
-Waqti is released under the MIT License. See [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).

@@ -4,6 +4,11 @@ class FocusTimer {
   const FocusTimer({
     this.phase = FocusPhase.focus,
     this.presetIndex = 0,
+    this.isCustom = false,
+    this.focusMinutes = 25,
+    this.shortBreakMinutes = 5,
+    this.longBreakMinutes = 15,
+    this.cyclesBeforeLongBreak = 4,
     this.cycle = 0,
     this.isRunning = false,
     this.phaseEndsAt,
@@ -18,17 +23,21 @@ class FocusTimer {
 
   final FocusPhase phase;
   final int presetIndex;
+  final bool isCustom;
+  final int focusMinutes;
+  final int shortBreakMinutes;
+  final int longBreakMinutes;
+  final int cyclesBeforeLongBreak;
   final int cycle;
   final bool isRunning;
   final DateTime? phaseEndsAt;
   final int pausedSeconds;
 
   int durationFor(FocusPhase value) {
-    final preset = presets[presetIndex.clamp(0, presets.length - 1).toInt()];
     return switch (value) {
-      FocusPhase.focus => preset.$1 * 60,
-      FocusPhase.shortBreak => preset.$2 * 60,
-      FocusPhase.longBreak => preset.$3 * 60,
+      FocusPhase.focus => focusMinutes * 60,
+      FocusPhase.shortBreak => shortBreakMinutes * 60,
+      FocusPhase.longBreak => longBreakMinutes * 60,
     };
   }
 
@@ -44,38 +53,75 @@ class FocusTimer {
   FocusTimer copyWith({
     FocusPhase? phase,
     int? presetIndex,
+    bool? isCustom,
+    int? focusMinutes,
+    int? shortBreakMinutes,
+    int? longBreakMinutes,
+    int? cyclesBeforeLongBreak,
     int? cycle,
     bool? isRunning,
     DateTime? phaseEndsAt,
     bool clearPhaseEndsAt = false,
     int? pausedSeconds,
-  }) => FocusTimer(
-    phase: phase ?? this.phase,
-    presetIndex: presetIndex ?? this.presetIndex,
-    cycle: cycle ?? this.cycle,
-    isRunning: isRunning ?? this.isRunning,
-    phaseEndsAt: clearPhaseEndsAt ? null : phaseEndsAt ?? this.phaseEndsAt,
-    pausedSeconds: pausedSeconds ?? this.pausedSeconds,
-  );
+  }) =>
+      FocusTimer(
+        phase: phase ?? this.phase,
+        presetIndex: presetIndex ?? this.presetIndex,
+        isCustom: isCustom ?? this.isCustom,
+        focusMinutes: focusMinutes ?? this.focusMinutes,
+        shortBreakMinutes: shortBreakMinutes ?? this.shortBreakMinutes,
+        longBreakMinutes: longBreakMinutes ?? this.longBreakMinutes,
+        cyclesBeforeLongBreak:
+            cyclesBeforeLongBreak ?? this.cyclesBeforeLongBreak,
+        cycle: cycle ?? this.cycle,
+        isRunning: isRunning ?? this.isRunning,
+        phaseEndsAt: clearPhaseEndsAt ? null : phaseEndsAt ?? this.phaseEndsAt,
+        pausedSeconds: pausedSeconds ?? this.pausedSeconds,
+      );
 
   Map<String, Object?> toJson() => {
-    'phase': phase.name,
-    'presetIndex': presetIndex,
-    'cycle': cycle,
-    'isRunning': isRunning,
-    'phaseEndsAt': phaseEndsAt?.toUtc().toIso8601String(),
-    'pausedSeconds': pausedSeconds,
-  };
+        'phase': phase.name,
+        'presetIndex': presetIndex,
+        'isCustom': isCustom,
+        'focusMinutes': focusMinutes,
+        'shortBreakMinutes': shortBreakMinutes,
+        'longBreakMinutes': longBreakMinutes,
+        'cyclesBeforeLongBreak': cyclesBeforeLongBreak,
+        'cycle': cycle,
+        'isRunning': isRunning,
+        'phaseEndsAt': phaseEndsAt?.toUtc().toIso8601String(),
+        'pausedSeconds': pausedSeconds,
+      };
 
   factory FocusTimer.fromJson(Map<String, Object?> json) {
+    final presetIndex =
+        (json['presetIndex'] as num?)?.toInt().clamp(0, 2).toInt() ?? 0;
+    final preset = presets[presetIndex];
+    final cyclesBeforeLongBreak =
+        (json['cyclesBeforeLongBreak'] as num?)?.toInt().clamp(1, 12).toInt() ??
+            4;
     final timer = FocusTimer(
       phase: FocusPhase.values.firstWhere(
         (value) => value.name == json['phase'],
         orElse: () => FocusPhase.focus,
       ),
-      presetIndex:
-          (json['presetIndex'] as num?)?.toInt().clamp(0, 2).toInt() ?? 0,
-      cycle: (json['cycle'] as num?)?.toInt().clamp(0, 4).toInt() ?? 0,
+      presetIndex: presetIndex,
+      isCustom: json['isCustom'] as bool? ?? false,
+      focusMinutes:
+          (json['focusMinutes'] as num?)?.toInt().clamp(1, 180).toInt() ??
+              preset.$1,
+      shortBreakMinutes:
+          (json['shortBreakMinutes'] as num?)?.toInt().clamp(1, 60).toInt() ??
+              preset.$2,
+      longBreakMinutes:
+          (json['longBreakMinutes'] as num?)?.toInt().clamp(1, 60).toInt() ??
+              preset.$3,
+      cyclesBeforeLongBreak: cyclesBeforeLongBreak,
+      cycle: (json['cycle'] as num?)
+              ?.toInt()
+              .clamp(0, cyclesBeforeLongBreak - 1)
+              .toInt() ??
+          0,
       isRunning: json['isRunning'] as bool? ?? false,
       phaseEndsAt: json['phaseEndsAt'] == null
           ? null
@@ -101,14 +147,14 @@ class FocusSession {
   final int durationSeconds;
 
   Map<String, Object?> toJson() => {
-    'startedAt': startedAt.toUtc().toIso8601String(),
-    'endedAt': endedAt.toUtc().toIso8601String(),
-    'durationSeconds': durationSeconds,
-  };
+        'startedAt': startedAt.toUtc().toIso8601String(),
+        'endedAt': endedAt.toUtc().toIso8601String(),
+        'durationSeconds': durationSeconds,
+      };
 
   factory FocusSession.fromJson(Map<String, Object?> json) => FocusSession(
-    startedAt: DateTime.parse(json['startedAt']! as String).toLocal(),
-    endedAt: DateTime.parse(json['endedAt']! as String).toLocal(),
-    durationSeconds: (json['durationSeconds']! as num).toInt(),
-  );
+        startedAt: DateTime.parse(json['startedAt']! as String).toLocal(),
+        endedAt: DateTime.parse(json['endedAt']! as String).toLocal(),
+        durationSeconds: (json['durationSeconds']! as num).toInt(),
+      );
 }

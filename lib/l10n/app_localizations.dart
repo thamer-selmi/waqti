@@ -655,6 +655,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent sessions'**
   String get recentSessions;
+
+  /// No description provided for @filterPriorityAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All priorities'**
+  String get filterPriorityAll;
+
+  /// No description provided for @timerSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer settings'**
+  String get timerSettings;
+
+  /// No description provided for @focusDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus duration'**
+  String get focusDuration;
+
+  /// No description provided for @cyclesBeforeLongBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sessions before long break'**
+  String get cyclesBeforeLongBreak;
+
+  /// No description provided for @timerSettingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving applies these values and resets the current phase.'**
+  String get timerSettingsHint;
+
+  /// No description provided for @timerRangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid value within the allowed range.'**
+  String get timerRangeError;
+
+  /// No description provided for @custom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get custom;
+
+  /// No description provided for @deleteHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this habit?'**
+  String get deleteHabitTitle;
+
+  /// No description provided for @deleteHabitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes the habit and its progress.'**
+  String get deleteHabitBody;
+
+  /// No description provided for @habitDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit deleted'**
+  String get habitDeleted;
+
+  /// No description provided for @statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress statistics'**
+  String get statistics;
+
+  /// No description provided for @todayProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed today'**
+  String get todayProgress;
+
+  /// No description provided for @monthlyConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day consistency'**
+  String get monthlyConsistency;
+
+  /// No description provided for @habitsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'habits'**
+  String get habitsCompleted;
+
+  /// No description provided for @habitOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit options'**
+  String get habitOptions;
 }
 
 class _AppLocalizationsDelegate

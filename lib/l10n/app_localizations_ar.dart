@@ -287,4 +287,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recentSessions => 'الجلسات الأخيرة';
+
+  @override
+  String get filterPriorityAll => 'كل الأولويات';
+
+  @override
+  String get timerSettings => 'إعدادات المؤقت';
+
+  @override
+  String get focusDuration => 'مدة التركيز';
+
+  @override
+  String get cyclesBeforeLongBreak => 'جلسات التركيز قبل الاستراحة الطويلة';
+
+  @override
+  String get timerSettingsHint =>
+      'سيؤدي الحفظ إلى تطبيق القيم وإعادة ضبط المرحلة الحالية.';
+
+  @override
+  String get timerRangeError => 'أدخل قيمة صحيحة ضمن النطاق المسموح.';
+
+  @override
+  String get custom => 'مخصص';
+
+  @override
+  String get deleteHabitTitle => 'هل تريد حذف هذه العادة؟';
+
+  @override
+  String get deleteHabitBody => 'سيؤدي ذلك إلى حذف العادة وتقدمها نهائيًا.';
+
+  @override
+  String get habitDeleted => 'تم حذف العادة';
+
+  @override
+  String get statistics => 'إحصاءات التقدم';
+
+  @override
+  String get todayProgress => 'المكتمل اليوم';
+
+  @override
+  String get monthlyConsistency => 'الالتزام خلال ٣٠ يومًا';
+
+  @override
+  String get habitsCompleted => 'عادات';
+
+  @override
+  String get habitOptions => 'خيارات العادة';
 }

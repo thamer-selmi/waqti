@@ -92,5 +92,20 @@
   "days": "أيام",
   "weeks": "أسابيع",
   "months": "أشهر",
-  "recentSessions": "الجلسات الأخيرة"
+  "recentSessions": "الجلسات الأخيرة",
+  "filterPriorityAll": "كل الأولويات",
+  "timerSettings": "إعدادات المؤقت",
+  "focusDuration": "مدة التركيز",
+  "cyclesBeforeLongBreak": "جلسات التركيز قبل الاستراحة الطويلة",
+  "timerSettingsHint": "سيؤدي الحفظ إلى تطبيق القيم وإعادة ضبط المرحلة الحالية.",
+  "timerRangeError": "أدخل قيمة صحيحة ضمن النطاق المسموح.",
+  "custom": "مخصص",
+  "deleteHabitTitle": "هل تريد حذف هذه العادة؟",
+  "deleteHabitBody": "سيؤدي ذلك إلى حذف العادة وتقدمها نهائيًا.",
+  "habitDeleted": "تم حذف العادة",
+  "statistics": "إحصاءات التقدم",
+  "todayProgress": "المكتمل اليوم",
+  "monthlyConsistency": "الالتزام خلال ٣٠ يومًا",
+  "habitsCompleted": "عادات",
+  "habitOptions": "خيارات العادة"
 }
